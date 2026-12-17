@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dapur Mbok Karmi · Pesan Antar Masakan Rumahan di Sakarya</title>
+  <meta name="description" content="Pesan ayam gepuk, ayam geprek, seblak, siomay, dan minuman dari Dapur Mbok Karmi. Diantar ke Mavidurak, Karakol, Çarşı, Orman Park, Sakarya. Buka 14.00-23.00.">
+  <meta name="theme-color" content="#1F5130">
+  <meta property="og:title" content="Dapur Mbok Karmi · Masakan Rumahan di Sakarya">
+  <meta property="og:description" content="Ayam gepuk, geprek, seblak, siomay. Pesan lewat web, kirim otomatis ke WhatsApp.">
+  <meta property="og:image" content="img/menu/geprek-sambal.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#menu">Langsung ke menu</a>
+
+  <!-- Pita status saat tutup -->
+  <div class="status-strip" id="statusStrip" hidden>
+    <span class="dot"></span>
+    <span id="statusStripText">Sedang tutup. Pesanan tetap bisa dikirim sebagai PRE-ORDER.</span>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a href="#top" class="brand" aria-label="Dapur Mbok Karmi, ke atas">
+        <img src="img/logo.webp" alt="Dapur Mbok Karmi" width="834" height="297" class="brand-logo">
+      </a>
+      <div class="header-actions">
+        <span class="badge-status" id="badgeStatus" aria-live="polite">
+          <span class="dot"></span><span id="badgeStatusText">Memuat…</span>
+        </span>
+        <button type="button" class="btn-ongkir" id="btnOngkir" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span><span class="lbl-long">Daftar </span>Ongkir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <img class="batik batik-tl" src="img/batik-tl.webp" alt="" aria-hidden="true" width="160" height="232">
+      <img class="batik batik-br" src="img/batik-tl.webp" alt="" aria-hidden="true" width="160" height="232">
+      <div class="wrap hero-grid">
+        <div class="hero-text reveal">
+          <span class="chip-kicker">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" fill="currentColor"/></svg>
+            Masakan rumahan Indonesia di Sakarya
+          </span>
+          <h1>Kangen masakan rumah? <em>Mbok Karmi masakin, kami antar.</em></h1>
+          <p class="lead">Ayam gepuk sambal bawang, geprek pedas nampol, seblak kuah kencur, dan siomay bumbu kacang. Pilih menunya di sini, pesanan langsung terkirim ke WhatsApp admin.</p>
+          <ul class="hero-info">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Buka setiap hari <strong id="heroJam">14.00–23.00</strong> <small>(waktu Turki)</small></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>
+              <span>Antar ke <strong id="heroArea">Mavidurak, Karakol, Çarşı, Orman Park</strong> &amp; area lain</span>
+            </li>
+          </ul>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary btn-lg">
+              Pesan Sekarang
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="hero-note">Tanpa minimal order</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="plate-stack">
+            <img class="plate p1" src="img/menu/geprek-sambal.webp" alt="" width="600" height="600">
+            <img class="plate p2" src="img/menu/gepuk-b.webp" alt="" width="600" height="600">
+            <img class="plate p3" src="img/menu/ayam-oblok.webp" alt="" width="600" height="600">
+            <span class="sticker">Pedasnya<br><b>bisa pilih!</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LANGKAH 01: MENU ============ -->
+    <section class="step" id="menu" aria-labelledby="judulMenu">
+      <div class="wrap">
+        <header class="step-head reveal">
+          <span class="step-kicker">Langkah 01</span>
+          <h2 id="judulMenu">Pilih Menu Favoritmu</h2>
+          <p>Ketuk <b>+</b> untuk menambah. Untuk seblak, pilih level pedasnya dulu.</p>
+        </header>
+
+        <div class="tabs-bar">
+          <div class="tabs" role="tablist" aria-label="Kategori menu" id="tabs"></div>
+        </div>
+        <div id="menuPanels"></div>
+      </div>
+    </section>
+
+    <!-- ============ LANGKAH 02: ANTAR ============ -->
+    <section class="step" id="antar" aria-labelledby="judulAntar">
+      <div class="wrap wrap-narrow">
+        <div class="panel reveal">
+          <header class="step-head">
+            <span class="step-kicker">Langkah 02</span>
+            <h2 id="judulAntar">Antar ke mana?</h2>
+            <p>Pilih area dulu supaya ongkirnya langsung terhitung.</p>
+          </header>
+
+          <fieldset class="field-group" id="grupArea">
+            <legend class="label-dot">Area antar <span class="req">*</span></legend>
+            <div class="area-grid" id="areaGrid" role="radiogroup" aria-label="Area antar"></div>
+            <p class="field-error" id="errArea" hidden>Pilih area antar dulu ya.</p>
+            <p class="area-note" id="areaNote" hidden></p>
+          </fieldset>
+
+          <form class="form" id="formPembeli" novalidate autocomplete="on" onsubmit="return false">
+            <div class="field">
+              <label for="fNama">Nama pemesan <span class="req">*</span></label>
+              <input id="fNama" name="name" type="text" autocomplete="name" placeholder="Nama kamu" maxlength="60" required>
+              <p class="field-error" hidden>Nama wajib diisi.</p>
+            </div>
+            <div class="field">
+              <label for="fAlamat">Alamat lengkap <span class="req">*</span></label>
+              <textarea id="fAlamat" name="street-address" rows="2" autocomplete="street-address" placeholder="Nama jalan / apartemen / yurt" maxlength="200" required></textarea>
+              <p class="field-error" hidden>Alamat wajib diisi.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="fGedung">Gedung / blok</label>
+                <input id="fGedung" type="text" placeholder="Opsional" maxlength="30">
+              </div>
+              <div class="field">
+                <label for="fLantai">Lantai</label>
+                <input id="fLantai" type="text" inputmode="numeric" placeholder="Opsional" maxlength="10">
+              </div>
+              <div class="field">
+                <label for="fPintu">No. pintu / kamar</label>
+                <input id="fPintu" type="text" placeholder="Opsional" maxlength="15">
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">Lokasi Google Maps <small class="muted">(opsional, membantu kurir)</small></span>
+              <div class="loc-box">
+                <button type="button" class="btn btn-outline" id="btnLokasi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span>Kirim lokasi saya</span>
+                </button>
+                <p class="loc-status" id="locStatus" role="status"></p>
+                <button type="button" class="link-btn" id="btnManual">Tempel link Maps manual</button>
+                <div class="field" id="manualWrap" hidden>
+                  <label for="fMaps">Link Google Maps</label>
+                  <input id="fMaps" type="url" inputmode="url" placeholder="https://maps.google.com/..." maxlength="300">
+                  <p class="hint">Di Google Maps: tekan lama titik lokasimu → Bagikan → Salin link, lalu tempel di sini.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fCatatan">Catatan</label>
+              <textarea id="fCatatan" rows="2" placeholder="Contoh: Pop Ice rasa coklat, sambal dipisah" maxlength="300"></textarea>
+            </div>
+
+            <div class="saved-note" id="savedNote">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <p id="savedNoteText">Nama &amp; alamat disimpan di HP ini saja, supaya pesan berikutnya lebih cepat.</p>
+              <button type="button" class="link-btn" id="btnHapusData">Hapus data saya</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LANGKAH 03: BAYAR ============ -->
+    <section class="step" id="bayar" aria-labelledby="judulBayar">
+      <div class="wrap wrap-narrow">
+        <div class="panel reveal">
+          <header class="step-head">
+            <span class="step-kicker">Langkah 03</span>
+            <h2 id="judulBayar">Pembayaran</h2>
+            <p>Bayar tunai saat pesanan sampai, atau transfer.</p>
+          </header>
+          <div class="pay-grid" role="radiogroup" aria-label="Metode pembayaran" id="payGrid">
+            <button type="button" class="pay-opt" role="radio" aria-checked="false" data-pay="Cash">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span><b>Cash</b><small>Bayar tunai ke kurir</small></span>
+            </button>
+            <button type="button" class="pay-opt" role="radio" aria-checked="false" data-pay="Transfer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><b>Transfer</b><small>Transfer bank (IBAN)</small></span>
+            </button>
+          </div>
+          <p class="field-error" id="errBayar" hidden>Pilih metode pembayaran dulu ya.</p>
+          <p class="pay-note" id="payNote" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Nomor IBAN dikirim admin lewat WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RINGKASAN ============ -->
+    <section class="step" id="ringkasan" aria-labelledby="judulRingkasan">
+      <div class="wrap wrap-narrow">
+        <div class="letter reveal">
+          <div class="letter-stripe" aria-hidden="true"></div>
+          <div class="letter-body">
+            <header class="letter-head">
+              <span class="letter-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 9l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <h2 id="judulRingkasan">Ringkasan Pesanan</h2>
+                <p>Cek lagi sebelum dikirim ke admin.</p>
+              </div>
+            </header>
+            <div class="letter-tags">
+              <span class="tag tag-order" id="sumOrderNo">No. pesanan: –</span>
+              <span class="tag tag-pre" id="sumPre" hidden>PRE-ORDER</span>
+            </div>
+
+            <div class="sum-items" id="sumItems"></div>
+
+            <dl class="sum-totals" id="sumTotals"></dl>
+
+            <dl class="sum-detail" id="sumDetail"></dl>
+
+            <div class="error-box" id="errorBox" role="alert" hidden></div>
+
+            <div class="send-box">
+              <button type="button" class="btn btn-wa btn-lg btn-block" id="btnKirim">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 7.5c.3-.6.6-.6 1-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.1-.2.3 0 .5.4.7 1 1.4 1.6 1.9.6.5 1.3.9 2 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .5-.2 1.2-.7 1.6-.5.4-1.4.7-2.2.5-1.4-.3-2.9-1-4.2-2.2-1.4-1.2-2.4-2.6-2.9-3.9-.3-.9-.2-1.8.2-2.4z" fill="currentColor"/></svg>
+                Kirim Pesanan via WhatsApp
+              </button>
+              <button type="button" class="btn btn-ghost btn-block" id="btnSalin">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                Salin Teks Pesanan
+              </button>
+              <p class="send-hint">Tombol kirim membuka WhatsApp dengan pesan yang sudah terisi. Kamu tinggal tekan kirim di WhatsApp.</p>
+              <div class="after-send" id="afterSend" hidden>
+                <p>Sudah terkirim ke admin? Mau pesan lagi untuk orang lain?</p>
+                <button type="button" class="btn btn-outline" id="btnBaru">Buat pesanan baru</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img src="img/logo.webp" alt="Dapur Mbok Karmi" class="footer-logo" width="834" height="297" loading="lazy">
+        <p class="footer-tag">Dimasak dengan hangat untuk teman-teman Indonesia di Sakarya.</p>
+      </div>
+      <div>
+        <h3>Jam buka</h3>
+        <p>Setiap hari <span id="footJam">14.00–23.00</span><br><small>Waktu Turki (TRT)</small></p>
+        <p class="muted">Di luar jam itu pesanan tetap diterima sebagai pre-order.</p>
+      </div>
+      <div>
+        <h3>Area antar</h3>
+        <ul class="foot-area" id="footArea"></ul>
+      </div>
+      <div>
+        <h3>Ada pertanyaan?</h3>
+        <a class="btn btn-wa" id="footWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Chat Admin di WhatsApp
+        </a>
+      </div>
+    </div>
+    <p class="copy">© <span id="tahun">2026</span> Dapur Mbok Karmi · Sakarya, Türkiye</p>
+  </footer>
+
+  <!-- ============ KERANJANG STICKY ============ -->
+  <div class="cartbar" id="cartbar" hidden>
+    <button type="button" class="cartbar-btn" id="cartbarBtn" aria-haspopup="dialog" aria-controls="cartSheet">
+      <span class="cartbar-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="cartbar-count" id="cartCount">0</span>
+      </span>
+      <span class="cartbar-text">
+        <small id="cartItemsText">0 item</small>
+        <b id="cartTotalText">0 TL</b>
+      </span>
+      <span class="cartbar-cta">Lihat pesanan
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- ============ SHEET KERANJANG ============ -->
+  <div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" tabindex="-1">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <header class="sheet-head">
+        <h2 id="cartTitle">Pesananmu</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body" id="cartList"></div>
+      <footer class="sheet-foot">
+        <div class="sheet-sub"><span>Subtotal</span><b id="cartSub">0 TL</b></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-ghost" data-close>Tambah menu</button>
+          <button type="button" class="btn btn-primary" id="btnLanjut">Lanjut isi alamat</button>
+        </div>
+        <button type="button" class="link-btn danger" id="btnKosongkan">Kosongkan keranjang</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============ MODAL ONGKIR ============ -->
+  <div class="sheet sheet-center" id="ongkirSheet" role="dialog" aria-modal="true" aria-labelledby="ongkirTitle" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" tabindex="-1">
+      <header class="sheet-head">
+        <h2 id="ongkirTitle">Daftar Ongkir</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="sheet-body">
+        <table class="ongkir-table">
+          <thead><tr><th scope="col">Area</th><th scope="col">Ongkir</th></tr></thead>
+          <tbody id="ongkirBody"></tbody>
+        </table>
+        <p class="muted small">Ongkir dolmuş/transport PP dan ongkir area lain dikonfirmasi admin lewat WhatsApp. Tanpa minimal order.</p>
+      </div>
+      <footer class="sheet-foot">
+        <button type="button" class="btn btn-primary btn-block" data-close>Oke, mengerti</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><div class="noscript">Website ini butuh JavaScript. Kamu juga bisa pesan langsung lewat WhatsApp: <a href="https://wa.me/6281319155219">wa.me/6281319155219</a></div></noscript>
+
+  <script src="config.js"></script>
+  <script src="js/ilustrasi.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
