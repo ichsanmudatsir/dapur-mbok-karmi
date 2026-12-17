@@ -90,10 +90,10 @@ window.MK_CONFIG = {
     // ---------- SAYURAN & LAUK ----------
     { id: "oseng-jamur", kategori: "sayur", nama: "Tumis Oseng Jamur", harga: 120, habis: false,
       deskripsi: "Jamur tiram ditumis cabai dan bawang, gurih pedas.",
-      foto: "" },
+      foto: "img/menu/oseng-jamur.webp" },
     { id: "capcay", kategori: "sayur", nama: "Capcay", harga: 120, habis: false,
       deskripsi: "Tumis aneka sayur segar dengan kuah gurih yang ringan.",
-      foto: "" },
+      foto: "img/menu/capcay.webp" },
     { id: "kailan-goreng", kategori: "sayur", nama: "Kailan Goreng", harga: 35, habis: false,
       deskripsi: "Daun kailan digoreng renyah dengan bawang putih.",
       foto: "" },
