@@ -287,25 +287,6 @@
       g += '<path d="M50 148 q16 6 30 -2" stroke="#D93A2B" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M80 146 l6 -2" stroke="#4C8A2E" stroke-width="3" stroke-linecap="round"/>';
       return g;
     },
-    "es-teh": function (r) { return glass("#B0621F", ice(r, 5)); },
-    "teh-hangat": function () {
-      return circle(101, 104, 88, "#5b4a33", ' opacity=".07"') + circle(100, 100, 88, "#fff", ' stroke="#ECE5D8" stroke-width="1.5"') +
-        glass("#8E3F12", circle(100, 100, 50, "#A24D16", ' opacity=".6"')) +
-        '<path d="M86 92 q-8 -10 0 -20 t0 -20 M104 96 q-8 -10 0 -20 t0 -20 M120 92 q-8 -10 0 -20 t0 -20" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>';
-    },
-    "lemon-tea": function (r) { return glass("#D49A2E", ice(r, 4) + citrus(112, 92, 19, "#E9C53A", "#F8E37A")); },
-    "pop-ice": function (r) {
-      var g = circle(100, 100, 58, "#8A5434");
-      g += scatter(r, 100, 100, 52, 40, function (x, y) { return circle(x, y, 1.2 + r() * 1.5, r() > 0.5 ? "#A16A47" : "#74432A"); });
-      g += '<path d="M70 96 C80 70 122 70 128 96 S100 132 84 112 S100 84 112 98" stroke="#4A2614" stroke-width="4" fill="none" stroke-linecap="round"/>';
-      return glass("#8A5434", g + straw(128, 78));
-    },
-    "tea-jus": function (r) {
-      return glass("#E0A83C", ice(r, 4) +
-        '<path d="M96 76 a26 26 0 1 0 30 30 a20 20 0 1 1 -30 -30z" fill="#F5F1CF" stroke="#7DB043" stroke-width="3"/>' +
-        circle(118, 98, 2, "#5A3A1E") + circle(112, 108, 2, "#5A3A1E"));
-    },
-    "nutrisari": function (r) { return glass("#F28C1E", ice(r, 4) + citrus(110, 92, 19, "#EE7F15", "#F9AE45") + straw(76, 120)); },
     "su": function () {
       return glass("#E6F3F8", circle(100, 100, 44, "#D6EBF3") + circle(100, 100, 28, "#E9F5FA") +
         '<path d="M120 70 A36 36 0 0 1 134 108" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>');

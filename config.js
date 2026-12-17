@@ -84,8 +84,8 @@ window.MK_CONFIG = {
       deskripsi: "Seblak kuah kencur dengan tulang ayam berdaging yang empuk.",
       foto: "img/menu/seblak-tulang.webp" },
     { id: "seblak-spesial", kategori: "seblak", nama: "Seblak Spesial", harga: 190, habis: false, levelPedas: true,
-      deskripsi: "Seblak isi lengkap: kerupuk, sosis, bakso, ceker, telur, dan sayur.",
-      foto: "img/menu/seblak-spesial.webp" },
+      deskripsi: "Seblak dengan topping lengkap: sosis, kerupuk, tulang, sayuran, dan aci.",
+      foto: "img/menu/seblak-spesial-v2.webp" },
 
     // ---------- SAYURAN & LAUK ----------
     { id: "oseng-jamur", kategori: "sayur", nama: "Tumis Oseng Jamur", harga: 120, habis: false,
@@ -108,18 +108,6 @@ window.MK_CONFIG = {
       foto: "img/menu/sambal.webp" },
 
     // ---------- MINUMAN ----------
-    { id: "es-teh", kategori: "minuman", nama: "Es Teh Manis", harga: 40, habis: false,
-      deskripsi: "Teh manis dingin dengan es batu, segar.", foto: "img/menu/es-teh.webp" },
-    { id: "teh-hangat", kategori: "minuman", nama: "Teh Manis Hangat", harga: 35, habis: false,
-      deskripsi: "Teh manis hangat, teman makan paling pas.", foto: "img/menu/teh-hangat.webp" },
-    { id: "lemon-tea", kategori: "minuman", nama: "Lemon Tea", harga: 45, habis: false,
-      deskripsi: "Teh lemon dingin, asam manis menyegarkan.", foto: "img/menu/lemon-tea.webp" },
-    { id: "pop-ice", kategori: "minuman", nama: "Pop Ice", harga: 65, habis: false,
-      deskripsi: "Minuman es blender. Tulis rasa pilihanmu di catatan.", foto: "img/menu/pop-ice.webp" },
-    { id: "tea-jus", kategori: "minuman", nama: "Tea Jus", harga: 45, habis: false,
-      deskripsi: "Teh rasa buah, dingin dan segar.", foto: "img/menu/tea-jus.webp" },
-    { id: "nutrisari", kategori: "minuman", nama: "NutriSari", harga: 50, habis: false,
-      deskripsi: "Minuman rasa jeruk dingin.", foto: "img/menu/nutrisari.webp" },
     { id: "su", kategori: "minuman", nama: "Su (air mineral)", harga: 15, habis: false,
       deskripsi: "Air mineral botol.", foto: "img/menu/su.webp" }
   ]
