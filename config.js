@@ -109,9 +109,9 @@ window.MK_CONFIG = {
 
     // ---------- MINUMAN ----------
     { id: "es-teh", kategori: "minuman", nama: "Es Teh Manis", harga: 40, habis: false,
-      deskripsi: "Teh manis dingin dengan es batu, segar.", foto: "" },
+      deskripsi: "Teh manis dingin dengan es batu, segar.", foto: "img/menu/es-teh.webp" },
     { id: "teh-hangat", kategori: "minuman", nama: "Teh Manis Hangat", harga: 35, habis: false,
-      deskripsi: "Teh manis hangat, teman makan paling pas.", foto: "" },
+      deskripsi: "Teh manis hangat, teman makan paling pas.", foto: "img/menu/teh-hangat.webp" },
     { id: "lemon-tea", kategori: "minuman", nama: "Lemon Tea", harga: 45, habis: false,
       deskripsi: "Teh lemon dingin, asam manis menyegarkan.", foto: "" },
     { id: "pop-ice", kategori: "minuman", nama: "Pop Ice", harga: 65, habis: false,
