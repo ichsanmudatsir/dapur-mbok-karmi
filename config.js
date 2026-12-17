@@ -117,7 +117,7 @@ window.MK_CONFIG = {
     { id: "pop-ice", kategori: "minuman", nama: "Pop Ice", harga: 65, habis: false,
       deskripsi: "Minuman es blender. Tulis rasa pilihanmu di catatan.", foto: "img/menu/pop-ice.webp" },
     { id: "tea-jus", kategori: "minuman", nama: "Tea Jus", harga: 45, habis: false,
-      deskripsi: "Teh rasa buah, dingin dan segar.", foto: "" },
+      deskripsi: "Teh rasa buah, dingin dan segar.", foto: "img/menu/tea-jus.webp" },
     { id: "nutrisari", kategori: "minuman", nama: "NutriSari", harga: 50, habis: false,
       deskripsi: "Minuman rasa jeruk dingin.", foto: "" },
     { id: "su", kategori: "minuman", nama: "Su (air mineral)", harga: 15, habis: false,
