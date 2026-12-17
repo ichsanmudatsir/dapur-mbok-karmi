@@ -102,10 +102,10 @@ window.MK_CONFIG = {
       foto: "img/menu/ati-ampela.webp" },
     { id: "nasi-putih", kategori: "sayur", nama: "Nasi Putih", harga: 30, habis: false,
       deskripsi: "Seporsi nasi putih hangat yang pulen.",
-      foto: "" },
+      foto: "img/menu/nasi-putih.webp" },
     { id: "sambal", kategori: "sayur", nama: "Sambal", harga: 30, habis: false,
       deskripsi: "Sambal merah ulek khas Mbok Karmi, tambahan biar makin mantap.",
-      foto: "" },
+      foto: "img/menu/sambal.webp" },
 
     // ---------- MINUMAN ----------
     { id: "es-teh", kategori: "minuman", nama: "Es Teh Manis", harga: 40, habis: false,
