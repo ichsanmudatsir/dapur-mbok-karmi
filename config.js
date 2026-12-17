@@ -119,8 +119,8 @@ window.MK_CONFIG = {
     { id: "tea-jus", kategori: "minuman", nama: "Tea Jus", harga: 45, habis: false,
       deskripsi: "Teh rasa buah, dingin dan segar.", foto: "img/menu/tea-jus.webp" },
     { id: "nutrisari", kategori: "minuman", nama: "NutriSari", harga: 50, habis: false,
-      deskripsi: "Minuman rasa jeruk dingin.", foto: "" },
+      deskripsi: "Minuman rasa jeruk dingin.", foto: "img/menu/nutrisari.webp" },
     { id: "su", kategori: "minuman", nama: "Su (air mineral)", harga: 15, habis: false,
-      deskripsi: "Air mineral botol.", foto: "" }
+      deskripsi: "Air mineral botol.", foto: "img/menu/su.webp" }
   ]
 };
