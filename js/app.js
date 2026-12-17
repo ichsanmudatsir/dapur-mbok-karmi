@@ -11,7 +11,6 @@
   var BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   var LEVEL_NAMA = ["tidak pedas", "sedikit", "sedang", "pedas", "pedas banget", "super pedas"];
   var LEVEL_SINGKAT = ["Tdk", "Dikit", "Sdg", "Pds", "Bgt", "Max"];
-  var KODE = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   var K_PEMBELI = "mk_pembeli_v1";
   var K_ORDER = "mk_order_v1";
 
@@ -115,15 +114,25 @@
   function totalQty() { return state.lines.reduce(function (s, l) { return s + l.qty; }, 0); }
   function subtotal() { return state.lines.reduce(function (s, l) { return s + l.qty * MENU[l.id].harga; }, 0); }
 
+  /* Nomor pesanan = NAMA-JAM, contoh BUDI-18.28.
+     state.orderId menyimpan jam (HH.MM, waktu Turki) yang dikunci sekali per pesanan;
+     bagian nama diambil dari isian nama saat itu, jadi ikut berubah kalau nama diubah. */
+  var JAM_RE = /^\d\d\.\d\d$/;
   function newOrderId() {
-    var t = nowTR(), s = "";
-    var buf = null;
-    try { buf = new Uint32Array(4); window.crypto.getRandomValues(buf); } catch (e) { buf = null; }
-    for (var i = 0; i < 4; i++) {
-      var r = buf ? buf[i] : Math.floor(Math.random() * 4294967296);
-      s += KODE.charAt(r % KODE.length);
-    }
-    return "#MK-" + pad(t.d) + pad(t.m) + "-" + s;
+    var t = nowTR();
+    return pad(t.h) + "." + pad(t.mi);
+  }
+  var HURUF_KHUSUS = { "ı": "i", "İ": "I", "ß": "ss", "æ": "ae", "Æ": "AE", "ø": "o", "Ø": "O", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "œ": "oe", "Œ": "OE" };
+  function namaKode(nama) {
+    var kata = trim(nama).split(" ")[0] || "";
+    kata = kata.replace(/[ıİßæÆøØđĐłŁœŒ]/g, function (c) { return HURUF_KHUSUS[c]; });
+    try { kata = kata.normalize("NFD"); } catch (e) { /* browser lama */ }
+    kata = kata.replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 12);
+    return kata || "PESANAN";
+  }
+  function orderNo() {
+    if (!state.orderId) return "";
+    return namaKode($("fNama") ? $("fNama").value : "") + "-" + state.orderId;
   }
 
   function saveOrder() {
@@ -145,10 +154,11 @@
       var q = Math.max(0, Math.min(99, parseInt(a[2], 10) || 0));
       if (q > 0) state.lines.push({ key: lineKey(m.id, lvl), id: m.id, level: lvl, qty: q });
     });
-    state.orderId = state.lines.length ? (o.orderId || null) : null;
+    state.orderId = state.lines.length ? (JAM_RE.test(o.orderId || "") ? o.orderId : newOrderId()) : null;
     state.bayar = o.bayar === "Cash" || o.bayar === "Transfer" ? o.bayar : null;
     state.sent = !!o.sent;
     if (o.catatan && $("fCatatan")) $("fCatatan").value = o.catatan;
+    if (state.orderId !== (o.orderId || null)) saveOrder(); // kunci jam yang baru dibuat
     if (dibuang.length) setTimeout(function () { toast(dibuang.join(", ") + " sedang habis, dihapus dari keranjang."); }, 600);
   }
 
@@ -476,7 +486,7 @@
 
   function renderSummary() {
     var tagNo = $("sumOrderNo");
-    tagNo.textContent = "No. pesanan: " + (state.orderId || "–");
+    tagNo.textContent = "No. pesanan: " + (orderNo() || "–");
     $("sumPre").hidden = isOpen();
 
     var items = $("sumItems");
@@ -527,7 +537,7 @@
   function buildMessage() {
     var f = getForm(), h = hitung(), buka = isOpen(), L = [];
     L.push(buka ? "*PESANAN BARU - " + CFG.brand + "*" : "*PRE-ORDER - " + CFG.brand + "*");
-    L.push("No: " + state.orderId);
+    L.push("No: " + orderNo());
     L.push("Waktu: " + waktuTeks());
     if (!buka) L.push("Status: PRE-ORDER (dipesan di luar jam buka " + JAM_TEKS.replace("–", "-") + ")");
     L.push("");
