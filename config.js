@@ -85,7 +85,7 @@ window.MK_CONFIG = {
       foto: "img/menu/seblak-tulang.webp" },
     { id: "seblak-spesial", kategori: "seblak", nama: "Seblak Spesial", harga: 190, habis: false, levelPedas: true,
       deskripsi: "Seblak dengan topping lengkap: sosis, kerupuk, tulang, sayuran, dan aci.",
-      foto: "img/menu/seblak-spesial-v2.webp" },
+      foto: "img/menu/seblak-spesial-v3.webp" },
 
     // ---------- SAYURAN & LAUK ----------
     { id: "oseng-jamur", kategori: "sayur", nama: "Tumis Oseng Jamur", harga: 120, habis: false,
