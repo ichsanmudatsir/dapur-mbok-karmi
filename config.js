@@ -43,13 +43,14 @@ window.MK_CONFIG = {
   ],
 
   // levelPedas: true  -> muncul pilihan level pedas 0-5
+  // pilihan: { label, opsi, default }  -> muncul tombol pilihan jenis (default = urutan opsi, mulai dari 0)
   menu: [
     // ---------- MENU AYAM ----------
     { id: "ayam-oblok", kategori: "ayam", nama: "Ayam Oblok", harga: 210, habis: false,
       deskripsi: "Ayam goreng dibalur sambal oblok merah yang medok, plus nasi dan lalapan segar.",
       foto: "img/menu/ayam-oblok.webp" },
     { id: "gepuk-a", kategori: "ayam", nama: "Ayam Gepuk Paket A", harga: 215, habis: false,
-      deskripsi: "Ayam goreng digepuk dengan sambal kacang pedas gurih, nasi putih, dan lalapan.",
+      deskripsi: "Ayam goreng dengan sambal kacang pedas gurih, nasi putih, dan lalapan.",
       foto: "img/menu/gepuk-a.webp" },
     { id: "gepuk-b", kategori: "ayam", nama: "Ayam Gepuk Paket B", harga: 230, habis: false,
       deskripsi: "Ayam gepuk + kailan goreng renyah, lengkap dengan nasi putih.",
@@ -89,8 +90,8 @@ window.MK_CONFIG = {
 
     // ---------- SAYURAN & LAUK ----------
     { id: "oseng-jamur", kategori: "sayur", nama: "Tumis Oseng Jamur", harga: 120, habis: false,
-      deskripsi: "Jamur tiram ditumis cabai dan bawang, gurih pedas.",
-      foto: "img/menu/oseng-jamur.webp" },
+      deskripsi: "Jamur kancing ditumis cabai dan bawang, gurih pedas.",
+      foto: "img/menu/oseng-jamur-v2.webp" },
     { id: "capcay", kategori: "sayur", nama: "Capcay", harga: 120, habis: false,
       deskripsi: "Tumis aneka sayur segar dengan kuah gurih yang ringan.",
       foto: "img/menu/capcay.webp" },
@@ -104,7 +105,8 @@ window.MK_CONFIG = {
       deskripsi: "Seporsi nasi putih hangat yang pulen.",
       foto: "img/menu/nasi-putih.webp" },
     { id: "sambal", kategori: "sayur", nama: "Sambal", harga: 30, habis: false,
-      deskripsi: "Sambal merah ulek khas Mbok Karmi, tambahan biar makin mantap.",
+      pilihan: { label: "Jenis sambal", opsi: ["Geprek", "Gepuk", "Oblok"], default: 0 },
+      deskripsi: "Sambal tambahan, pilih jenisnya: geprek, gepuk, atau oblok.",
       foto: "img/menu/sambal.webp" },
 
     // ---------- MINUMAN ----------

@@ -253,6 +253,8 @@ p { margin: 0; }
 .level-seg button small { font-size: .55rem; font-weight: 700; margin-top: 3px; letter-spacing: .02em; color: var(--muted); }
 .level-seg button[aria-pressed="true"] { background: var(--red); color: #fff; }
 .level-seg button[aria-pressed="true"] small { color: #FFE3DF; }
+.level-seg.is-pilihan { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.level-seg.is-pilihan button { font-size: .88rem; }
 .level-incart { font-size: .78rem; color: var(--muted); margin-top: 6px; }
 .level-incart b { color: var(--green); }
 

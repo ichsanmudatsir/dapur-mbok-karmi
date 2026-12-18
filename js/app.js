@@ -97,10 +97,20 @@
     area: null,
     bayar: null,
     tab: CFG.kategori[0].id,
-    level: {},          // pilihan level per menu seblak
+    level: {},          // pilihan aktif per menu (level pedas atau urutan opsi "pilihan")
     sent: false,
     tried: false
   };
+
+  /* Pilihan per menu: levelPedas (0-5) atau "pilihan" dari config.js.
+     Keduanya disimpan sebagai angka di "level", jadi tiap pilihan menjadi baris pesanan sendiri. */
+  function cekPilihan(m, v) {
+    if (m.levelPedas) return v == null ? 0 : v;
+    if (m.pilihan) return m.pilihan.opsi[v] == null ? (m.pilihan.default || 0) : v;
+    return null;
+  }
+  function pilihanAktif(m) { return cekPilihan(m, state.level[m.id]); }
+  function namaMenu(m, level) { return m.nama + (m.pilihan ? " (" + m.pilihan.opsi[level] + ")" : ""); }
 
   function lineKey(id, level) { return id + "|" + (level == null ? "" : level); }
   function findLine(key) {
@@ -150,7 +160,7 @@
       var m = MENU[a[0]];
       if (!m) return;
       if (m.habis) { dibuang.push(m.nama); return; }
-      var lvl = m.levelPedas ? (a[1] == null ? 0 : a[1]) : null;
+      var lvl = cekPilihan(m, a[1]);
       var q = Math.max(0, Math.min(99, parseInt(a[2], 10) || 0));
       if (q > 0) state.lines.push({ key: lineKey(m.id, lvl), id: m.id, level: lvl, qty: q });
     });
@@ -212,7 +222,7 @@
 
   function cardHTML(m) {
     var habis = !!m.habis;
-    var lvl = m.levelPedas ? (state.level[m.id] == null ? 0 : state.level[m.id]) : null;
+    var lvl = pilihanAktif(m);
     var q = qtyOf(m.id, lvl);
     var h = '<article class="card reveal' + (habis ? " is-habis" : "") + '" data-id="' + m.id + '">';
     h += '<div class="card-media">' + (habis ? '<span class="habis-tag">Habis</span>' : "") + mediaHTML(m, true) + "</div>";
@@ -230,6 +240,13 @@
         h += '<button type="button" data-level="' + i + '" aria-pressed="' + (i === lvl) + '" aria-label="Level ' + i + ", " + LEVEL_NAMA[i] + '"' + (habis ? " disabled" : "") + ">" + i + "<small>" + LEVEL_SINGKAT[i] + "</small></button>";
       }
       h += '</div><p class="level-incart" data-incart hidden></p></div>';
+    } else if (m.pilihan) {
+      h += '<div class="level"><div class="level-label"><span>' + esc(m.pilihan.label) + "</span><span data-lvlname>" + esc(m.pilihan.opsi[lvl]) + "</span></div>";
+      h += '<div class="level-seg is-pilihan" role="group" aria-label="' + esc(m.pilihan.label) + '">';
+      h += m.pilihan.opsi.map(function (o, i) {
+        return '<button type="button" data-level="' + i + '" aria-pressed="' + (i === lvl) + '"' + (habis ? " disabled" : "") + ">" + esc(o) + "</button>";
+      }).join("");
+      h += '</div><p class="level-incart" data-incart hidden></p></div>';
     }
     return h + "</article>";
   }
@@ -246,17 +263,17 @@
   function updateCard(card) {
     var m = MENU[card.getAttribute("data-id")];
     if (!m) return;
-    var lvl = m.levelPedas ? (state.level[m.id] == null ? 0 : state.level[m.id]) : null;
+    var lvl = pilihanAktif(m);
     var q = qtyOf(m.id, lvl);
     card.querySelector("[data-qty]").textContent = q;
     card.querySelector("[data-act=min]").disabled = q === 0 || !!m.habis;
     card.classList.toggle("in-cart", qtyMenu(m.id) > 0);
-    if (m.levelPedas) {
+    if (m.levelPedas || m.pilihan) {
       var btns = card.querySelectorAll("[data-level]");
       for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(+btns[i].getAttribute("data-level") === lvl));
-      card.querySelector("[data-lvlname]").textContent = lvl + " · " + LEVEL_NAMA[lvl];
+      card.querySelector("[data-lvlname]").textContent = m.pilihan ? m.pilihan.opsi[lvl] : lvl + " · " + LEVEL_NAMA[lvl];
       var parts = state.lines.filter(function (l) { return l.id === m.id; }).map(function (l) {
-        return "<b>Lv " + l.level + " ×" + l.qty + "</b>";
+        return "<b>" + (m.pilihan ? esc(m.pilihan.opsi[l.level]) : "Lv " + l.level) + " ×" + l.qty + "</b>";
       });
       var el = card.querySelector("[data-incart]");
       el.hidden = !parts.length;
@@ -317,7 +334,7 @@
   }
   function lineLabel(l) {
     var m = MENU[l.id];
-    return m.nama + (m.levelPedas ? " (pedas " + l.level + ")" : "");
+    return namaMenu(m, l.level) + (m.levelPedas ? " (pedas " + l.level + ")" : "");
   }
   function renderCartSheet() {
     var list = $("cartList");
@@ -328,7 +345,7 @@
         var m = MENU[l.id];
         return '<div class="cart-line" data-key="' + esc(l.key) + '">' +
           '<div class="cart-thumb">' + mediaHTML(m, false) + "</div>" +
-          "<div><h3>" + esc(m.nama) + "</h3>" +
+          "<div><h3>" + esc(namaMenu(m, l.level)) + "</h3>" +
           (m.levelPedas ? '<span class="lvl">Pedas level ' + l.level + "</span>" : "") +
           "<p>" + rp(m.harga) + " × " + l.qty + " = <b>" + rp(m.harga * l.qty) + "</b></p></div>" +
           '<div class="stepper"><button type="button" data-line-act="min" aria-label="Kurangi ' + esc(lineLabel(l)) + '">' + SVG_MIN + "</button>" +
@@ -495,7 +512,7 @@
     } else {
       items.innerHTML = state.lines.map(function (l) {
         var m = MENU[l.id];
-        return '<div class="sum-line"><span class="q">' + l.qty + '×</span><span class="n">' + esc(m.nama) +
+        return '<div class="sum-line"><span class="q">' + l.qty + '×</span><span class="n">' + esc(namaMenu(m, l.level)) +
           (m.levelPedas ? "<small>Pedas level " + l.level + " · " + LEVEL_NAMA[l.level] + "</small>" : "") +
           '</span><span class="t">' + rp(m.harga * l.qty) + "</span></div>";
       }).join("");
@@ -544,7 +561,7 @@
     L.push("*Pesanan:*");
     state.lines.forEach(function (l) {
       var m = MENU[l.id];
-      L.push("- " + l.qty + "x " + m.nama + (m.levelPedas ? " (pedas " + l.level + ")" : "") + " = " + rp(m.harga * l.qty));
+      L.push("- " + l.qty + "x " + namaMenu(m, l.level) + (m.levelPedas ? " (pedas " + l.level + ")" : "") + " = " + rp(m.harga * l.qty));
     });
     L.push("");
     L.push("Subtotal: " + rp(h.sub));
@@ -743,9 +760,10 @@
       }
       var act = e.target.closest("[data-act]");
       if (!act) return;
-      var lvl = m.levelPedas ? (state.level[m.id] == null ? 0 : state.level[m.id]) : null;
+      var lvl = pilihanAktif(m);
       changeQty(m.id, lvl, act.getAttribute("data-act") === "plus" ? 1 : -1);
       if (act.getAttribute("data-act") === "plus" && m.levelPedas) toast(m.nama + " level " + lvl + " ditambahkan");
+      if (act.getAttribute("data-act") === "plus" && m.pilihan) toast(namaMenu(m, lvl) + " ditambahkan");
     });
 
     $("cartList").addEventListener("click", function (e) {
