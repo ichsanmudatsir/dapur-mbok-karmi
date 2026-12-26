@@ -29,3 +29,11 @@ js/app.js         logika keranjang, ongkir, status buka, pesan WA
 js/ilustrasi.js   ilustrasi untuk menu tanpa foto
 img/              logo, ornamen, foto menu (WebP)
 ```
+
+---
+
+*Ordering website for an Indonesian home-cooking business in Sakarya, Türkiye. Built with plain HTML, CSS and JavaScript, no backend.*
+
+Live site: https://warungmbokkarmi.github.io
+
+Built by [A. Ichsan Mudatsir Lukman](https://github.com/ichsanmudatsir) · [LinkedIn](https://www.linkedin.com/in/ichsan-mudatsir-0a2302284)
